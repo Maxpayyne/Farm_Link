@@ -49,7 +49,7 @@ app.use((err,req,res,next)=>{
 })
 function listen(port) {
   const server = app.listen(port, process.env.HOST || '127.0.0.1')
-  server.once('listening',()=>console.log('FarmLink running at http://localhost:'+port))
+  server.once('listening',()=>console.log('CropPlace running at http://localhost:'+port))
   server.once('error',error=>{
     if (error.code==='EADDRINUSE' && !process.env.PORT && port<5192) return listen(port+1)
     throw error

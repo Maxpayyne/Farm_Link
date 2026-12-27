@@ -1,4 +1,4 @@
-package com.farmlink.app;
+package com.datasavanna.cropplace;
 
 import com.getcapacitor.BridgeActivity;
 

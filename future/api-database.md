@@ -4,15 +4,15 @@
 
 ## Current boundary
 
-The website and the Capacitor Android app build from the same React source. FarmLink has an HTTPS-ready Express API and a SQLite database (`api.js`, `server.js`): accounts, listings, offers, ratings, reports and moderation live on the server, and the browser keeps only a session cookie and small UI preferences in `sessionStorage`.
+The website and the Capacitor Android app build from the same React source. CropPlace has an HTTPS-ready Express API and a SQLite database (`api.js`, `server.js`): accounts, listings, offers, ratings, reports and moderation live on the server, and the browser keeps only a session cookie and small UI preferences in `sessionStorage`.
 
-The Android project in `android/` wraps the production web build. With no `FARMLINK_SERVER_URL`, it loads the bundled `dist/` and `src/localApi.js` provides an equivalent device-local API backed by `localStorage` under `farmlink.local.v1`: the bundled sample market is seeded, and accounts, listings, offers, counters, ratings and reports stay on that installation. There is no server validation, moderation queue, rate limiting, sync, background refresh, push notification or backup export for that local data yet. Setting `FARMLINK_SERVER_URL` instead makes the WebView load a deployed FarmLink site and use its same-origin Express/SQLite API. The APK does not yet have a reviewed release-signing or tag-release pipeline.
+The Android project in `android/` wraps the production web build. With no `FARMLINK_SERVER_URL`, it loads the bundled `dist/` and `src/localApi.js` provides an equivalent device-local API backed by `localStorage` under `farmlink.local.v1`: the bundled sample market is seeded, and accounts, listings, offers, counters, ratings and reports stay on that installation. There is no server validation, moderation queue, rate limiting, sync, background refresh, push notification or backup export for that local data yet. Setting `FARMLINK_SERVER_URL` instead makes the WebView load a deployed CropPlace site and use its same-origin Express/SQLite API. The APK does not yet have a reviewed release-signing or tag-release pipeline.
 
 ## Target architecture
 
 ```text
 Web browser ──┐
-              ├─→ HTTPS FarmLink site (Express + SQLite API)
+              ├─→ HTTPS CropPlace site (Express + SQLite API)
 Android app ──┘        (loaded in the Capacitor WebView via server.url)
 ```
 
@@ -35,7 +35,7 @@ Offline mode deliberately avoids inventing a cross-origin API transport: it stor
 
 ## Acceptance criteria
 
-- With `FARMLINK_SERVER_URL` set, an installed APK reaches the configured FarmLink server and reads and writes the same listings, offers and account as the website.
+- With `FARMLINK_SERVER_URL` set, an installed APK reaches the configured CropPlace server and reads and writes the same listings, offers and account as the website.
 - With no server URL, the APK opens the bundled local marketplace and keeps local records across restarts without claiming they are synced or backed up.
 - No database credentials, signing keys or operator tokens are present in the APK or its web assets.
 - Local data can be exported/restored or is clearly described as device-only and disposable.

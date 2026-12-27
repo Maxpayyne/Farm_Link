@@ -16,6 +16,8 @@ header{background:white;border-bottom:1px solid var(--line)}
 .headerInner{height:78px;justify-content:space-between;position:relative}
 .brand{color:var(--dark);font-size:29px;font-weight:830;letter-spacing:-1.65px;gap:9px}
 .brand img{width:41px}
+.brand span{display:block;line-height:1}
+.brand small{display:block;margin-top:5px;color:var(--muted);font-size:12px;font-weight:500;letter-spacing:0;line-height:1.2;white-space:nowrap}
 header nav{position:absolute;left:50%;transform:translateX(-50%);height:100%;gap:clamp(24px,3vw,48px)}
 nav a{display:flex;align-items:center;height:100%;font-size:15px;font-weight:550;color:#515e56;white-space:nowrap;position:relative}
 nav a[aria-current],nav a:hover{color:var(--green)}

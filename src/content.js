@@ -672,7 +672,7 @@ export const gettingStarted = {
 }
 
 export const safety = {
-  intro: 'FarmLink helps buyers and sellers find each other. You agree the deal, the payment and the transport directly with the other person, so take the same care you would with any new trading partner.',
+  intro: 'CropPlace helps buyers and sellers find each other. You agree the deal, the payment and the transport directly with the other person, so take the same care you would with any new trading partner.',
   buyers: [
     'Call the seller before you travel or pay anything. Confirm the crop, quantity, grade, location and collection date.',
     'Where you can, visit the farm or store, or send someone you trust to inspect the produce.',
@@ -698,33 +698,33 @@ export const safety = {
     'If a listing looks false or misleading, use Report on the listing.'
   ],
   farmlink: [
-    'FarmLink does not handle payments or hold money in escrow.',
-    'FarmLink does not inspect, grade or weigh produce.',
-    'FarmLink does not arrange or insure transport.',
-    'FarmLink does not verify identities, phone numbers or business details.',
-    'An accepted offer is an agreement between you and the other person. FarmLink does not guarantee payment, delivery or collection.'
+    'CropPlace does not handle payments or hold money in escrow.',
+    'CropPlace does not inspect, grade or weigh produce.',
+    'CropPlace does not arrange or insure transport.',
+    'CropPlace does not verify identities, phone numbers or business details.',
+    'An accepted offer is an agreement between you and the other person. CropPlace does not guarantee payment, delivery or collection.'
   ]
 }
 
 export const faq = [
-  {id:'what-is', q:'What is FarmLink?', a:'A marketplace where farmers and buyers in Nigeria find each other. Buyers post requests for crops they need; farmers list produce they have. Either side can send an offer, and once an offer is accepted both phone numbers are shared so you can arrange the rest directly.'},
-  {id:'cost', q:'Does it cost anything to use?', a:'No fee is charged in this pilot. FarmLink does not take a commission on deals.'},
+  {id:'what-is', q:'What is CropPlace?', a:'A marketplace where farmers and buyers in Nigeria find each other. Buyers post requests for crops they need; farmers list produce they have. Either side can send an offer, and once an offer is accepted both phone numbers are shared so you can arrange the rest directly.'},
+  {id:'cost', q:'Does it cost anything to use?', a:'No fee is charged in this pilot. CropPlace does not take a commission on deals.'},
   {id:'account', q:'Do I need an account?', a:'You can browse, filter, save listings and send practice offers on sample listings without one. To publish a listing or send a real offer you create an account with your name, a Nigerian mobile number and a password.'},
   {id:'request-vs-produce', q:'What is the difference between a buyer request and available produce?', a:'A buyer request is a buyer saying what they need: crop, quantity, price per kg, place and deadline. Available produce is a farmer listing a harvest for sale. Farmers make offers on buyer requests; buyers make offers on available produce.'},
   {id:'offer', q:'How do offers work?', a:'Open a listing and send an offer with the quantity, your price per kg and an optional note. You can offer to supply or buy part of the quantity. You can only have one pending offer on a listing at a time; withdraw it to send a different one. The listing owner can accept, decline or send a counter-offer.'},
   {id:'counter', q:'What is a counter-offer?', a:'If you own a listing and an offer\'s price does not suit you, choose Counter and propose a new price per kg. The other person can accept your counter or withdraw. If you change the counter while they are deciding, they are shown the new price and asked to check it, so nobody is bound to a price they did not see.'},
   {id:'accepted', q:'What happens when an offer is accepted?', a:'Both phone numbers are shared on the Offers page, the agreed quantity is taken off the listing, and the offer is marked Accepted. Other pending offers that ask for more than the quantity still open are marked Outbid. You then call each other to confirm quality, weighing, payment and transport.'},
-  {id:'payment', q:'Does FarmLink handle payment or hold money?', a:'No. FarmLink does not process payments, hold money in escrow or guarantee a sale. Agree how and when payment is made directly with the other person, and see Safe trading for ways to protect yourself.'},
+  {id:'payment', q:'Does CropPlace handle payment or hold money?', a:'No. CropPlace does not process payments, hold money in escrow or guarantee a sale. Agree how and when payment is made directly with the other person, and see Safe trading for ways to protect yourself.'},
   {id:'phone', q:'Who can see my phone number?', a:'Your number is shared only with the other person when an offer between you is accepted. It is not shown on your listings.'},
   {id:'practice', q:'What are sample listings and practice offers?', a:'When the sample market is switched on, some listings are examples with fictional buyers, prices and quantities. Offers you send on them are practice only: no one receives them. To see only real posts, choose Filters → Hide sample listings on the Marketplace.'},
   {id:'edit', q:'Can I change my listing after posting it?', a:'Yes, while it is open. You can always change the price, quantity, deadline, title and notes. Once someone has a pending or accepted offer on it, the crop, place and transport are locked because that offer relies on them. To change those, close the listing and post a new one.'},
   {id:'repost', q:'My listing expired or was filled. Can I post it again?', a:'Yes. Open the listing from My listings and choose Post again. The form opens with the same details and a new deadline, ready for you to check and publish.'},
   {id:'transport', q:'What do buyer pickup and seller delivery mean?', a:'Buyer pickup means the buyer arranges collection from the seller\'s location. Seller delivery means the seller brings the produce to the buyer. When you offer to supply a request with seller delivery, enter your own transport cost to see what you keep after transport. That estimate is private to you.'},
   {id:'ratings', q:'How do ratings work?', a:'Once an offer is accepted, either person can rate the other from 1 to 5 stars and add a comment if they like. You see the other person\'s rating and comment only after you have rated that deal too, and a rating counts toward someone\'s public average once both of you have rated or after 14 days. You can edit your rating later. Practice deals on sample listings cannot be rated. The trust line on a profile counts the different people someone has had an accepted deal with. Ratings help you judge who you are dealing with, but they are not a guarantee, so still follow the safe-trading checklist.'},
-  {id:'report', q:'How do I report a suspicious listing?', a:'Open the listing and choose Report. Pick a reason (spam, misleading, duplicate or other) and add details if you like. Reports are checked by the people who run this FarmLink service. Where they have switched it on, a listing reported by several established accounts shows Under review and is hidden from the market until it has been checked. You can still withdraw or decline offers on a listing under review. You cannot report your own listing.'},
+  {id:'report', q:'How do I report a suspicious listing?', a:'Open the listing and choose Report. Pick a reason (spam, misleading, duplicate or other) and add details if you like. Reports are checked by the people who run this CropPlace service. Where they have switched it on, a listing reported by several established accounts shows Under review and is hidden from the market until it has been checked. You can still withdraw or decline offers on a listing under review. You cannot report your own listing.'},
   {id:'limits', q:'Are there limits on listings and offers?', a:'Yes. A listing can have a price of up to ₦100,000 per kg and a quantity of up to 1,000,000 kg. To keep the market free of spam, each account can post up to 10 new listings and send up to 30 offers an hour. If you reach a limit, wait a while and try again.'},
-  {id:'prices', q:'Where do the market prices come from?', a:'The Prices page and the price guide in the forms are worked out from open listings on FarmLink: the prices buyers are offering and sellers are asking per kg. They are not completed sale prices, and sample listings are labelled as such.'},
-  {id:'units', q:'Why is everything priced per kilogram?', a:'Bags, baskets and buckets differ in size from market to market, so a price per bag is hard to compare. Prices and quantities on FarmLink are whole kilograms and naira. The Weights and measures section gives rough weights for common measures, but weigh to be sure.'},
+  {id:'prices', q:'Where do the market prices come from?', a:'The Prices page and the price guide in the forms are worked out from open listings on CropPlace: the prices buyers are offering and sellers are asking per kg. They are not completed sale prices, and sample listings are labelled as such.'},
+  {id:'units', q:'Why is everything priced per kilogram?', a:'Bags, baskets and buckets differ in size from market to market, so a price per bag is hard to compare. Prices and quantities on CropPlace are whole kilograms and naira. The Weights and measures section gives rough weights for common measures, but weigh to be sure.'},
   {id:'notifications', q:'How do I know when someone responds?', a:'The bell at the top shows new offers, counter-offers and decisions. Open pages refresh about every 30 seconds and when you come back to the tab. There are no SMS or email alerts in this pilot.'},
   {id:'account-changes', q:'Can I change my name or password?', a:'Yes. Open the account menu (top right) to change your display name or password. Changing your password signs you out on your other devices.'}
 ]
@@ -733,7 +733,7 @@ export const glossary = [
   {term:'Aflatoxin', def:'A poison produced by certain moulds that can grow on damp or damaged groundnuts, maize and other grains. Buyers and processors may test for it and reject lots that fail.'},
   {term:'Aggregator', def:'A trader or business that buys small quantities from many farmers and combines them into larger lots for big buyers.'},
   {term:'Buyer pickup', def:'The buyer arranges and pays for collecting the produce from the seller\'s location.'},
-  {term:'Counter-offer', def:'A reply to an offer that proposes a different price. On FarmLink only the listing owner can counter.'},
+  {term:'Counter-offer', def:'A reply to an offer that proposes a different price. On CropPlace only the listing owner can counter.'},
   {term:'Curing', def:'A short rest after harvest that lets crops like onions, yam and sweet potato dry their skins or heal small wounds, so they store longer.'},
   {term:'Farm-gate price', def:'The price paid for produce at the farm, before transport, loading and market costs are added.'},
   {term:'Foreign matter', def:'Anything in a lot that is not the crop itself: stones, sand, chaff, stems, husks or other seeds.'},
@@ -744,7 +744,7 @@ export const glossary = [
   {term:'Moisture content', def:'How much water is in grain or dried produce, given as a percentage of its weight. Grain that is too wet can go mouldy in storage, and buyers may discount it.'},
   {term:'Mudu', def:'A measuring bowl used in many Nigerian markets for grains and beans. Sizes differ between markets, so its weight is only approximate.'},
   {term:'Off-taker', def:'A buyer, often a processor or large company, that agrees to buy a farmer\'s or group\'s produce, sometimes before the harvest.'},
-  {term:'Outbid', def:'On FarmLink, an offer that can no longer be met because the quantity still open on the listing fell below what the offer asks for.'},
+  {term:'Outbid', def:'On CropPlace, an offer that can no longer be met because the quantity still open on the listing fell below what the offer asks for.'},
   {term:'Paddy', def:'Rice grain still in its husk, before milling.'},
   {term:'Parboiling', def:'Soaking and steaming paddy before drying and milling. It hardens the grain so fewer grains break during milling.'},
   {term:'Part payment', def:'Paying part of the agreed amount at one stage of a deal, for example on inspection, and the balance later, for example after weighing.'},

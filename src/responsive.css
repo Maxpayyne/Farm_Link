@@ -73,6 +73,7 @@
 @media(max-width:570px){
   .wrap{width:92%}
   .brand{font-size:24px}
+  .brand small{margin-top:3px;font-size:11px}
   .hero{border-radius:17px;padding:22px 18px 18px;display:block;background:#fff1ce}
   .hero h1{font-size:clamp(26px,7.1vw,34px);max-width:56%}
   .hero p{font-size:13px;line-height:1.38;margin:9px 0 17px;max-width:55%;text-wrap:pretty}
@@ -128,3 +129,5 @@
  .hero:before{background-position:calc(100% + 56px) bottom}
  .pair{grid-template-columns:1fr}
 }
+/* The line under the logo wraps where the header is tight: tablets (menu beside it) and very small phones. */
+@media(min-width:600px) and (max-width:1199px),(max-width:374px){.brand small{white-space:normal;max-width:125px;font-size:11px;margin-top:2px}}

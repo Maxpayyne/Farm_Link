@@ -1,5 +1,5 @@
 {
-  "appId": "com.farmlink.app",
-  "appName": "FarmLink",
+  "appId": "com.datasavanna.cropplace",
+  "appName": "CropPlace",
   "webDir": "dist"
 }

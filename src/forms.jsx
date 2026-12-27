@@ -36,7 +36,7 @@ export function Account({me,sign,logout,reason,busy,profile,password,register,se
     {register && <small>Your number is shared with the other party only after an offer is accepted.</small>}
     {errors.form&&<p className="error" role="alert">{errors.form}</p>}
     <button aria-busy={busy||undefined} className="btn">{register?'Create account':'Sign in'}</button>
-    <button type="button" className="textButton" onClick={()=>{setRegister(!register);set({})}}>{register?'Already registered? Sign in':'New to FarmLink? Create an account'}</button>
+    <button type="button" className="textButton" onClick={()=>{setRegister(!register);set({})}}>{register?'Already registered? Sign in':'New to CropPlace? Create an account'}</button>
   </form>
 }
 

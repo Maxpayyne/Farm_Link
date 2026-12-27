@@ -160,7 +160,7 @@ function App(){
   },[page,loaded,offerView.tab])
   const current=modal?.id!=null?listings.find(l=>l.id===modal.id):undefined
   useEffect(()=>{
-    document.title=(modal?.type==='view'?(current?current.title:loaded?'Listing unavailable':'Loading listing'):page)+' | FarmLink'
+    document.title=(modal?.type==='view'?(current?current.title:loaded?'Listing unavailable':'Loading listing'):page)+' | CropPlace'
   },[page,modal?.type,current?.title])
 
   // Second clicks while a request is in flight are ignored (the ref updates before React re-renders).
@@ -301,7 +301,7 @@ function App(){
   return <>
     <a className="skip" href="#content" onClick={e=>{e.preventDefault();document.getElementById('content').focus()}}>Skip to content</a>
     <header><div className="wrap headerInner">
-      <a href="#marketplace" className="brand" onClick={()=>{setKind('request');setFilter(defaults)}}><img src="/mark.svg" alt=""/>FarmLink</a>
+      <a href="#marketplace" className="brand" onClick={()=>{setKind('request');setFilter(defaults)}}><img src="/mark.svg" alt=""/><span>CropPlace<small>The market square for Nigerian crops</small></span></a>
       {nav}
       <div className="userArea">
         <button className="icon bell" aria-label={unread?'Notifications, new activity':'Notifications'} onClick={()=>{show({type:'notifications',title:'Notifications',seen:me.seen});markSeen()}}><Bell size={22} aria-hidden="true"/>{unread&&<i/>}</button>
@@ -327,7 +327,7 @@ function App(){
         {!failed&&<CropPicker value={filter.crop} counts={cropCounts} onChange={crop=>setFilter(f=>({...f,crop}))}/>}
         {activeFilters&&!failed&&<ActiveFilters filter={filter} defaults={defaults} count={visible.length} setFilter={setFilter} clear={clearFilters}/>}
       </>:<div className="pageHead"><h1 tabIndex="-1">{page}</h1>{page==='My listings'&&buttons}</div>}
-      {failed?<div role="alert"><Empty icon={<WifiOff aria-hidden="true"/>} heading="Unable to reach FarmLink" text={loadError||'Check your connection and try again.'}><button className="btn secondary" onClick={refresh}><RefreshCw size={18} aria-hidden="true"/>Try again</button></Empty></div>:
+      {failed?<div role="alert"><Empty icon={<WifiOff aria-hidden="true"/>} heading="Unable to reach CropPlace" text={loadError||'Check your connection and try again.'}><button className="btn secondary" onClick={refresh}><RefreshCw size={18} aria-hidden="true"/>Try again</button></Empty></div>:
        page==='Learn'?<Learn topic={topic} demo={!!data.demo} browse={pick}/>:
        page==='Prices'?(loaded?<Prices listings={listings.filter(l=>!l.hidden)} me={me} hideSamples={filter.live} setHideSamples={v=>setFilter(f=>({...f,live:v}))} demo={!!data.demo} pick={pick}/>:<Skeletons count={2}/>):
        page==='Offers'?(loaded?<Offers data={data} view={{...offerView,tab:offerView.tab||defaultTab(offers,listings,me)}} setView={setOfferView} decide={decide} counter={o=>show({type:'counter',o,title:o.counter!=null?'Counter again':'Counter this offer'})} explore={()=>go('Marketplace')} openListing={view} rate={rate}/>:<Skeletons count={2}/>):
@@ -345,8 +345,8 @@ function App(){
        visible.length?<section aria-labelledby="grid-heading"><h2 id="grid-heading" className="srOnly">{page==='Saved'?'Saved listings':kind==='request'?'Buyer requests':'Available produce'}</h2><div className="grid" id="listing-grid">{visible.slice(0,limit).map(l=>card(l,page!=='Marketplace'))}</div><ShowMore shown={Math.min(limit,visible.length)} total={visible.length} more={more}/></section>:
        page==='Saved'?<Empty icon={<Bookmark aria-hidden="true"/>} heading="No saved listings yet" text="Use the bookmark on a listing to keep it here.">{explore}</Empty>:
        <Empty icon={<Search aria-hidden="true"/>} heading={filter.crop&&!filter.term?'No '+(kind==='request'?'buyer requests':'produce listings')+' for '+crops[filter.crop]+' yet':'No matching listings'} text={filter.crop&&!filter.term?'Post one yourself, or check the other tab.':'Try a different search or post what you need.'}>{activeFilters?<button className="btn secondary" onClick={clearFilters}>Clear filters</button>:<button className="btn secondary" onClick={()=>post(kind)}>{kind==='request'?'Post a buyer request':'List your produce'}</button>}</Empty>}
-      {page==='Marketplace'&&loaded&&data.more&&<p className="moreNote">FarmLink loads the newest 500 open listings. Older ones are not shown, and search and filters only look through these 500.</p>}
-      <footer><span>FarmLink · Nigeria</span>{localMode&&<small>Offline mode: accounts and listings stay on this device.</small>}{data.demo&&<small>Sample listings use illustrative prices and photos.</small>}<button onClick={()=>show({type:'help',title:'How FarmLink works'})} className="textButton">How it works</button></footer>
+      {page==='Marketplace'&&loaded&&data.more&&<p className="moreNote">CropPlace loads the newest 500 open listings. Older ones are not shown, and search and filters only look through these 500.</p>}
+      <footer><span>CropPlace by Data Savanna</span>{localMode&&<small>Offline mode: accounts and listings stay on this device.</small>}{data.demo&&<small>Sample listings use illustrative prices and photos.</small>}<button onClick={()=>show({type:'help',title:'How CropPlace works'})} className="textButton">How it works</button></footer>
     </main>
     {modal&&<Modal key={modal.type+(modal.id??'')} title={title} close={()=>modal.back?show(modal.back):dismiss()}>
       {modal.type==='filter'&&<MoreFilters filter={filter} apply={f=>{setFilter(f);show()}}/>}
@@ -384,8 +384,8 @@ function App(){
           submit={b=>change('review/'+reviewing.id,b,()=>{show();land('#offer-'+reviewing.id,'main h1');flash(reviewing.rated!=null?'Rating updated':'Thanks. Your rating was saved.')})}/>)}
       {modal.type==='decision'&&<Decision {...modal} o={deciding} l={listings.find(l=>l.id===deciding?.listing)} busy={busy} confirm={confirm}
         cancel={()=>show(modal.back||null)} review={counter=>{setError('');setModal({...modal,counter})}}/>}
-      {modal.type==='notifications'&&<Notifications offers={offers} listings={listings} me={me} seen={modal.seen} select={o=>toOffers(o.sender===me.id?'Sent':'Received',o.id)} help={()=>show({type:'help',title:'How FarmLink works'})}/>}
-      {modal.type==='help'&&<div className="stack"><h3>1. Find a match</h3><p>Browse buyer requests or available produce. Filter by crop, location and transport. You can also post your own listing.</p><h3>2. Check the numbers</h3><p>Buyer pickup means the buyer arranges collection. For seller delivery, enter your own transport cost to see how much you would keep.</p><h3>3. Agree before dispatch</h3><p>Make an offer, or counter one you receive. Accepting an offer shares phone numbers. Confirm the other party, payment and collection directly. FarmLink does not handle payments or guarantee a sale.</p>{data.demo&&<p className="hint">Sample listings are for practice. Choose Filters → Hide sample listings to see only user posts.</p>}</div>}
+      {modal.type==='notifications'&&<Notifications offers={offers} listings={listings} me={me} seen={modal.seen} select={o=>toOffers(o.sender===me.id?'Sent':'Received',o.id)} help={()=>show({type:'help',title:'How CropPlace works'})}/>}
+      {modal.type==='help'&&<div className="stack"><h3>1. Find a match</h3><p>Browse buyer requests or available produce. Filter by crop, location and transport. You can also post your own listing.</p><h3>2. Check the numbers</h3><p>Buyer pickup means the buyer arranges collection. For seller delivery, enter your own transport cost to see how much you would keep.</p><h3>3. Agree before dispatch</h3><p>Make an offer, or counter one you receive. Accepting an offer shares phone numbers. Confirm the other party, payment and collection directly. CropPlace does not handle payments or guarantee a sale.</p>{data.demo&&<p className="hint">Sample listings are for practice. Choose Filters → Hide sample listings to see only user posts.</p>}</div>}
       {error&&!stale&&<p className="error" role="alert">{error}</p>}
       <Toast toast={toast}/>
     </Modal>}

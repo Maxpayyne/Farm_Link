@@ -16,7 +16,7 @@ export function ShareButton({l, flash}) {
   const text = (l.kind==='request'?'Buyer request':'For sale')+': '+l.title+' · '+money(l.price)+'/kg · '+kg(l.qty)+' · '+l.town+', '+l.state
   async function share() {
     if (navigator.share) {
-      try { await navigator.share({title:l.title+' | FarmLink', text, url:link}); return }
+      try { await navigator.share({title:l.title+' | CropPlace', text, url:link}); return }
       catch (e) { if (e.name==='AbortError') return }
     }
     setMenu(m=>!m)
@@ -50,7 +50,7 @@ function Meta({l, pending, flash}) {
 
 const initials = name => String(name||'?').split(/\s+/).filter(Boolean).slice(0,2).map(s=>s[0].toUpperCase()).join('')
 
-// Who posted it and how they have done on FarmLink (API v1.3). Sample listings already carry their own hint.
+// Who posted it and how they have done on CropPlace (API v1.3). Sample listings already carry their own hint.
 function Owner({l}) {
   if (l.demo || !l.name) return null
   return <div className="ownerBlock">
@@ -138,7 +138,7 @@ export function Unavailable({browse}) {
 
 export const LoadFailed = ({retry}) => <div className="stack unavailable" role="alert">
   <WifiOff size={34} aria-hidden="true"/>
-  <h3>Unable to reach FarmLink</h3>
+  <h3>Unable to reach CropPlace</h3>
   <p>Check your connection and try again.</p>
   <button className="btn" onClick={retry}><RefreshCw size={17} aria-hidden="true"/>Try again</button>
 </div>

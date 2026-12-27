@@ -1,4 +1,4 @@
-# FarmLink — second improvement pass, v1.3 (18 December 2026)
+# CropPlace — second improvement pass, v1.3 (18 December 2026)
 
 This pass added trust and ratings, moderation, nine more crops, a larger sample market, a Prices page, a Learn page, a phone-first layout, and a round of security and UX fixes found by independent review. The report for the previous pass (17 December) follows below, unchanged.
 
@@ -89,13 +89,13 @@ The backend engineer also removed 44 guards one at a time across its rounds; eve
 - Groundnut and ginger tiles are weaker than the rest at thumbnail size.
 - Not run this pass: axe-core (not installed), a real screen reader, a real low-end phone.
 - Crop guide content is general guidance written without a subject expert's review; unit weights are approximate and marked so.
-- The folder is still not its own git repository; `FarmLink-source.zip` and `preview/` are out of date.
+- The folder is still not its own git repository; `CropPlace-source.zip` and `preview/` are out of date.
 
 ---
 
-# FarmLink — review and improvement pass (17 December 2026)
+# CropPlace — review and improvement pass (17 December 2026)
 
-This report covers a full review of FarmLink: new features, UX and UI improvements, bug fixes and security hardening. It also records how each change was checked.
+This report covers a full review of CropPlace: new features, UX and UI improvements, bug fixes and security hardening. It also records how each change was checked.
 
 **At a glance:** 8 new features. About 50 UX, accessibility and visual fixes. 14 backend bug fixes and hardening items. The test suite went from 3 API tests plus a 3-step browser flow to 34 API tests plus an 11-checkpoint browser flow. Everything runs green.
 
@@ -308,4 +308,4 @@ I checked real exit codes, never the exit code of a `| tail` pipe. The real `dat
 - **Rate limits:** the limit is per IP only. There is no per-phone login limit, and no limit on creating listings or offers.
 - **Date input:** it follows the browser's locale, so headless Chrome shows US format.
 - **Pre-launch work** (unchanged from the README): phone verification, account recovery, payments/escrow and freight are out of scope for this pilot.
-- **Housekeeping:** the folder is not its own git repository; it sits inside a git repository rooted at the home folder. `FarmLink-source.zip` and `preview/` are pre-change artefacts and are out of date.
+- **Housekeeping:** the folder is not its own git repository; it sits inside a git repository rooted at the home folder. `CropPlace-source.zip` and `preview/` are pre-change artefacts and are out of date.

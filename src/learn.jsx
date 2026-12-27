@@ -189,7 +189,7 @@ export function Learn({topic, demo, browse}) {
   return <div className="learn" ref={root}>
     <div className="learnHero">
     <div className="learnHeroText">
-    <p className="learnIntro">Practical guidance for selling and buying crops on FarmLink: how the marketplace works, how to trade safely, and how to grade, store, pack and move each crop.</p>
+    <p className="learnIntro">Practical guidance for selling and buying crops on CropPlace: how the marketplace works, how to trade safely, and how to grade, store, pack and move each crop.</p>
 
     <div className="learnSearch">
       <div className="control learnSearchBox">
@@ -219,7 +219,7 @@ export function Learn({topic, demo, browse}) {
     </nav>
 
     <Section id="getting-started" hid="learn-h-start" title="Getting started" narrow={narrow} shown={shown} toggle={toggle}>
-      <p className="learnLead">FarmLink connects farmers with buyers. You agree the price on FarmLink, then confirm quality, weighing, payment and transport directly with the other person.</p>
+      <p className="learnLead">CropPlace connects farmers with buyers. You agree the price on CropPlace, then confirm quality, weighing, payment and transport directly with the other person.</p>
       <div className="learnTwo">
         <Steps icon={<Sprout aria-hidden="true"/>} title="If you are selling" steps={gettingStarted.sellers}/>
         <Steps icon={<ShoppingBasket aria-hidden="true"/>} title="If you are buying" steps={gettingStarted.buyers}/>
@@ -234,7 +234,7 @@ export function Learn({topic, demo, browse}) {
         <Checklist icon={<Sprout aria-hidden="true"/>} title="For sellers" items={safety.sellers}/>
         <Checklist icon={<Handshake aria-hidden="true"/>} title="For everyone" items={safety.both}/>
         <div className="learnNot">
-          <h3><Ban aria-hidden="true"/>What FarmLink does not do</h3>
+          <h3><Ban aria-hidden="true"/>What CropPlace does not do</h3>
           <ul>{safety.farmlink.map(t=><li key={t}>{t}</li>)}</ul>
         </div>
       </div>
@@ -267,7 +267,7 @@ export function Learn({topic, demo, browse}) {
     </Section>
 
     <Section id="glossary" hid="learn-h-glossary" title="Glossary" narrow={narrow} shown={shown} toggle={toggle}>
-      <p className="learnLead">Trade terms you will hear in markets and on FarmLink.</p>
+      <p className="learnLead">Trade terms you will hear in markets and on CropPlace.</p>
       <dl className="learnGlossary">
         {glossary.map(g=><div key={g.term} id={'learn-term-'+slug(g.term)}><dt>{g.term}</dt><dd>{g.def}</dd></div>)}
       </dl>
@@ -371,7 +371,7 @@ function Measures({narrow}) {
   const n = Number(String(count).replace(/[\s,]/g,''))
   const valid = Number.isFinite(n) && n>0 && n<=100000
   return <>
-    <p className="learnLead">FarmLink prices and quantities are in kilograms. Use these rough weights to turn the bags, baskets and bowls you trade in into kilograms.</p>
+    <p className="learnLead">CropPlace prices and quantities are in kilograms. Use these rough weights to turn the bags, baskets and bowls you trade in into kilograms.</p>
     <p className="hint">{unitNote}</p>
     <form className="learnConvert" onSubmit={e=>e.preventDefault()} aria-labelledby={id}>
       <h3 id={id}><Calculator aria-hidden="true"/>Quick converter</h3>

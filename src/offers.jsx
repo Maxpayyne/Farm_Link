@@ -156,6 +156,6 @@ export function Notifications({offers,listings,me,seen,select,help}) {
       </button></li>
     })}</ul>
     : <div className="noNotices"><BellOff size={28} aria-hidden="true"/><strong>No notifications yet</strong><p>Offers on your listings and replies to your offers will show here.</p></div>}
-    <button className="notice" onClick={help}><Leaf aria-hidden="true"/><span><strong>Welcome to FarmLink</strong>See how to find buyers before you ship.</span><ArrowRight aria-hidden="true"/></button>
+    <button className="notice" onClick={help}><Leaf aria-hidden="true"/><span><strong>Welcome to CropPlace</strong>See how to find buyers before you ship.</span><ArrowRight aria-hidden="true"/></button>
   </div>
 }

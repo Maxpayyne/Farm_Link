@@ -1,6 +1,6 @@
 // Capacitor copies capacitor.config.json into the Android project during `cap sync`.
 // Without FARMLINK_SERVER_URL the APK serves the bundled build and uses its on-device
-// local API. Set FARMLINK_SERVER_URL to load a deployed FarmLink site instead and use
+// local API. Set FARMLINK_SERVER_URL to load a deployed CropPlace site instead and use
 // its server API, without committing a deployment URL to capacitor.config.json.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'

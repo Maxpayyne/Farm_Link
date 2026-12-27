@@ -1,4 +1,4 @@
-# FarmLink
+# CropPlace
 
 A Nigerian crop marketplace where producers can check demand, agree on transport and secure an offer before dispatch. The app uses React, Vite, Express and Node’s built-in SQLite driver.
 
@@ -12,13 +12,13 @@ The Capacitor project in `android/` wraps the same production web build as the w
 
 With no server URL, the APK runs in **offline local mode**: the bundled sample market is stored in the WebView's `localStorage`, and accounts, listings, offers, counters, ratings and reports stay on that device. Nothing is sent to a server and nothing syncs between phones. Clearing the app's storage or uninstalling the APK removes that local data.
 
-To use a deployed FarmLink site and its shared SQLite API instead, set the HTTPS origin when syncing or building:
+To use a deployed CropPlace site and its shared SQLite API instead, set the HTTPS origin when syncing or building:
 
 ```sh
-FARMLINK_SERVER_URL=https://farmlink.datasavanna.com npm run android:apk
+FARMLINK_SERVER_URL=https://market.datasavanna.com npm run android:apk
 ```
 
-In PowerShell set `$env:FARMLINK_SERVER_URL = 'https://farmlink.datasavanna.com'` before running the same command. The sync step injects that origin into the generated Android Capacitor config; the committed config does not hard-code a deployment. Without it, `scripts/android-config.js` removes any server URL and logs that on-device local mode is active.
+In PowerShell set `$env:FARMLINK_SERVER_URL = 'https://market.datasavanna.com'` before running the same command. The sync step injects that origin into the generated Android Capacitor config; the committed config does not hard-code a deployment. Without it, `scripts/android-config.js` removes any server URL and logs that on-device local mode is active.
 
 Install a **full JDK 21** and Android SDK Platform 36 (Android Studio is the simplest way to manage these). Set `JAVA_HOME` and `ANDROID_HOME` if they are not already configured. Then run:
 
@@ -39,7 +39,7 @@ npm run android:install
 - `npm run android:open` syncs and opens the project in Android Studio.
 - `npm run android:assets` regenerates launcher and splash resources after editing `assets/logo.svg` or `assets/logo-dark.svg`.
 
-This milestone produces a debug-signed APK for testing, not a public release. `com.farmlink.app` in `capacitor.config.json` is a placeholder application ID; change it to an identifier you control before signing a release, then keep it stable. Gradle reads this value for both the namespace and application ID, and reads the release name from `package.json`. Verify the application ID in the final APK before distribution. Planned follow-ups are recorded in [Android connectivity and offline behaviour](future/api-database.md) and [tagged GitHub Actions releases](future/android-tag-releases.md).
+This milestone produces a debug-signed APK for testing, not a public release. `com.datasavanna.cropplace` in `capacitor.config.json` is the application ID; keep it stable once a release is signed. Gradle reads this value for both the namespace and application ID, and reads the release name from `package.json`. Verify the application ID in the final APK before distribution. Planned follow-ups are recorded in [Android connectivity and offline behaviour](future/api-database.md) and [tagged GitHub Actions releases](future/android-tag-releases.md).
 
 The app stores data in `data/farmlink.sqlite`. For a separate database set `DB_PATH` to a file in an existing directory. Set `PORT` to change the port and `HOST` to change the bind address. The default bind address is 127.0.0.1.
 
@@ -79,7 +79,7 @@ On start-up and every hour the server rolls expired sample listings forward so t
 
 ## Deploying on Cloudflare
 
-`wrangler.jsonc` publishes the app at farmlink.datasavanna.com. The front end is served as static files and `/api/*` runs in one Durable Object, which keeps the database in its own persistent SQLite storage. `worker/sqlite.js` stands in for `node:sqlite` there. Run `npx wrangler login` once, then `npm run deploy`. Try it locally with `npm run dev:cloudflare -- --var COOKIE_SECURE:0`.
+`wrangler.jsonc` publishes the app at market.datasavanna.com. The front end is served as static files and `/api/*` runs in one Durable Object, which keeps the database in its own persistent SQLite storage. `worker/sqlite.js` stands in for `node:sqlite` there. Run `npx wrangler login` once, then `npm run deploy`. Try it locally with `npm run dev:cloudflare -- --var COOKIE_SECURE:0`.
 
 Set the operator token with `npx wrangler secret put ADMIN_TOKEN`. Set `DEMO` to `"0"` in `wrangler.jsonc` before inviting real users. Rate limits are held in memory, so they reset if the object is idle long enough to be unloaded. Renaming or deleting the `Market` class in a later migration can delete the data.
 

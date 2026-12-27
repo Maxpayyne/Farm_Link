@@ -76,7 +76,7 @@ export function Prices({listings, me, hideSamples, setHideSamples, demo, pick}) 
   const sortLabel = sorts[sort], stateLabel = place || 'All states'
 
   return <div className="prices">
-    <p className="pricesIntro">What buyers are offering and sellers are asking per kilogram, from the open listings on FarmLink right now.</p>
+    <p className="pricesIntro">What buyers are offering and sellers are asking per kilogram, from the open listings on CropPlace right now.</p>
 
     <div className="pricesBar">
       <label className="pricesSelect"><MapPin size={18} aria-hidden="true"/><span aria-hidden="true">{stateLabel}</span><ChevronDown size={16} aria-hidden="true"/>

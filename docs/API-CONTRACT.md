@@ -1,4 +1,4 @@
-# FarmLink API contract (v1.1)
+# CropPlace API contract (v1.1)
 
 All endpoints live under `/api`. Every POST takes a JSON body and, unless noted,
 returns the full market payload (same shape as `GET /api/market`). Errors return

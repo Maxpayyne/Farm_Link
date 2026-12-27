@@ -133,7 +133,7 @@ export function createLocalApi(options = {}) {
   }
 
   function save() {
-    try { storage.setItem(KEY, JSON.stringify(state)) } catch (e) { console.warn('Could not save local FarmLink data.', e) }
+    try { storage.setItem(KEY, JSON.stringify(state)) } catch (e) { console.warn('Could not save local CropPlace data.', e) }
   }
 
   function nextId(name) { return state.next[name]++ }

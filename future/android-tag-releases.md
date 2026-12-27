@@ -30,8 +30,8 @@ Keep tag pushing and release publishing as separate control points so a failed o
 
 - Store the release keystore and its passwords in GitHub Actions secrets or a dedicated signing service. Never commit them or print them in logs. The root `.gitignore` excludes local `*.jks`, `*.keystore`, `*.p12`, `signing.properties` and `keystore.properties` files as defense in depth.
 - Back up the signing key securely; losing it can prevent updates to the same Android application ID.
-- Replace the placeholder `com.farmlink.app` in `capacitor.config.json` with one controlled by the project before the first public release, then keep it stable. Gradle reads that value for the namespace and application ID; verify the ID in the built APK rather than assuming the configuration took effect.
-- The APK is either an offline local-mode bundle or a WebView wrapper for a configured FarmLink origin. Make that choice explicit in the workflow; for server-backed releases pin an HTTPS origin, confirm the site's CSP, HSTS and cookie settings work inside the WebView, and do not let the workflow accept an unreviewed server URL from a tag commit.
+- Replace the placeholder `com.datasavanna.cropplace` in `capacitor.config.json` with one controlled by the project before the first public release, then keep it stable. Gradle reads that value for the namespace and application ID; verify the ID in the built APK rather than assuming the configuration took effect.
+- The APK is either an offline local-mode bundle or a WebView wrapper for a configured CropPlace origin. Make that choice explicit in the workflow; for server-backed releases pin an HTTPS origin, confirm the site's CSP, HSTS and cookie settings work inside the WebView, and do not let the workflow accept an unreviewed server URL from a tag commit.
 - Grant the workflow only the permissions it needs. Pin third-party actions to reviewed commits, protect tags and `main`, and consider a protected environment approval for access to signing secrets.
 - Do not reuse the debug keystore for public releases. Play Store distribution may also require an Android App Bundle rather than an APK; decide that separately.
 
