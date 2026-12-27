@@ -23,14 +23,17 @@ const dead = `SELECT id FROM users u WHERE phone IS NULL
   AND NOT EXISTS (SELECT 1 FROM offers o WHERE o.sender=u.id AND NOT EXISTS (SELECT 1 FROM listings l WHERE l.id=o.listing AND l.demo=1))`
 
 export function pruneGuests(db, now=Date.now()) {
-  db.exec('BEGIN IMMEDIATE')
-  try {
+  const prune = () => {
     const sessions = db.prepare('DELETE FROM sessions WHERE expires<=?').run(now).changes
     db.exec(`DELETE FROM saved WHERE user IN (${dead}); DELETE FROM offers WHERE sender IN (${dead}); UPDATE reports SET user=NULL WHERE user IN (${dead})`)
     const guests = db.prepare(`DELETE FROM users WHERE id IN (${dead})`).run().changes
-    db.exec('COMMIT')
     return {sessions, guests}
-  } catch(e) { db.exec('ROLLBACK'); throw e }
+  }
+  // Present only on Cloudflare (worker/sqlite.js), which refuses BEGIN as SQL.
+  if (db.transactionSync) return db.transactionSync(prune)
+  db.exec('BEGIN IMMEDIATE')
+  try { const result = prune(); db.exec('COMMIT'); return result }
+  catch(e) { db.exec('ROLLBACK'); throw e }
 }
 
 export function maintain(db, demo, now=Date.now()) {

@@ -10,6 +10,8 @@
     "dev": "node server.js --dev",
     "build": "vite build",
     "start": "node server.js",
+    "dev:cloudflare": "wrangler dev",
+    "deploy": "wrangler deploy",
     "test": "node --test test/*.test.js",
     "android:assets": "npx --yes @capacitor/assets@4.0.0 generate --android --iconBackgroundColor=#fcfaf1 --iconBackgroundColorDark=#101a14 --splashBackgroundColor=#fcfaf1 --splashBackgroundColorDark=#101a14 --logoSplashScale=0.35",
     "android:sync": "npm run build && cap sync android && node scripts/android-config.js",
@@ -31,6 +33,7 @@
     "@capacitor/cli": "^8.7.2",
     "playwright": "^1.53.0",
     "sharp": "^0.34.2",
-    "vite": "^6.3.5"
+    "vite": "^6.3.5",
+    "wrangler": "^4.177.0"
   }
 }

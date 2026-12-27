@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "farmlink",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "build": { "command": "npm run build" },
+  // Cloudflare creates the DNS record and certificate for this address.
+  "routes": [{ "pattern": "farmlink.datasavanna.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "dist", "run_worker_first": ["/api/*"] },
+  "alias": { "node:sqlite": "./worker/sqlite.js" },
+  "durable_objects": { "bindings": [{ "name": "MARKET", "class_name": "Market" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Market"] }],
+  // DEMO "1" shows the sample market; set "0" before inviting real users.
+  // ADMIN_TOKEN is a secret: npx wrangler secret put ADMIN_TOKEN
+  "vars": { "DEMO": "1", "COOKIE_SECURE": "1" },
+  "observability": { "enabled": true }
+}

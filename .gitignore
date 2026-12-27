@@ -8,6 +8,8 @@ FarmLink-source.zip
 preview/
 .claude/
 *:Zone.Identifier
+.wrangler/
+.dev.vars*
 
 # Android local build outputs; keep the Capacitor project itself in source control.
 android/.gradle/

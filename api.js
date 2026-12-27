@@ -134,7 +134,7 @@ const stats = cutoff => `stats AS (SELECT id,
 // Member since: the month only, so join times cannot be matched to activity.
 const month = t => { if (t==null) return null; const d = new Date(t); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1) }
 
-// options (all optional): adminToken, hideAfter, reporterAge (ms), revealAfter (ms), marketCap,
+// options (all optional): timer (false: the host calls api.maintain itself), adminToken, hideAfter, reporterAge (ms), revealAfter (ms), marketCap,
 // limits {listings, offers, reviews, reports, lockout, lockoutWindow}
 export function createApi(path, demo, options={}) {
   const api = express.Router()
@@ -154,6 +154,8 @@ export function createApi(path, demo, options={}) {
   const run = (sql,...values) => db.prepare(sql).run(...values)
   const all = (sql,...values) => db.prepare(sql).all(...values)
   function transaction(fn) {
+    // Present only on Cloudflare (worker/sqlite.js), which refuses BEGIN as SQL.
+    if (db.transactionSync) return db.transactionSync(fn)
     db.exec('BEGIN IMMEDIATE')
     try { const result = fn(); db.exec('COMMIT'); return result }
     catch(e) { db.exec('ROLLBACK'); throw e }
@@ -212,7 +214,7 @@ export function createApi(path, demo, options={}) {
     catch(e) { console.error(e) }
   }
   housekeeping()
-  setInterval(housekeeping, hour).unref()
+  if (options.timer !== false) setInterval(housekeeping, hour).unref()
   api.db = db
   api.maintain = housekeeping
   api.hideAfter = hideAfter
