@@ -16,8 +16,12 @@ import {ended, load, store} from './lib'
 import {Prices} from './prices'
 import {Learn} from './learn'
 import {crops, day} from '../shared.js'
+import {createLocalApi, isLocalMode} from './localApi'
 
 const pages=['Marketplace','Prices','My listings','Offers','Saved','Learn']
+// The bundled Android app has no server URL, so it keeps accounts, listings and offers in localStorage.
+const localMode = typeof window!=='undefined' && isLocalMode(window)
+const localApi = localMode ? createLocalApi() : null
 // Short labels and icons for the phone tab bar (and the compact desktop header).
 const tabs={Marketplace:['Market',Store],Prices:['Prices',ChartLine],'My listings':['Listings',ClipboardList],Offers:['Offers',Handshake],Saved:['Saved',Bookmark],Learn:['Learn',BookOpen]}
 const PAGE=24
@@ -45,6 +49,7 @@ function remembered() {
 }
 
 async function api(path,body) {
+  if (localApi) return localApi(path,body)
   const res = await fetch('/api/'+path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
   const data = await res.json().catch(()=>({}))
   if(!res.ok)throw Object.assign(Error(data.error||'Please try again.'),{status:res.status})
@@ -341,7 +346,7 @@ function App(){
        page==='Saved'?<Empty icon={<Bookmark aria-hidden="true"/>} heading="No saved listings yet" text="Use the bookmark on a listing to keep it here.">{explore}</Empty>:
        <Empty icon={<Search aria-hidden="true"/>} heading={filter.crop&&!filter.term?'No '+(kind==='request'?'buyer requests':'produce listings')+' for '+crops[filter.crop]+' yet':'No matching listings'} text={filter.crop&&!filter.term?'Post one yourself, or check the other tab.':'Try a different search or post what you need.'}>{activeFilters?<button className="btn secondary" onClick={clearFilters}>Clear filters</button>:<button className="btn secondary" onClick={()=>post(kind)}>{kind==='request'?'Post a buyer request':'List your produce'}</button>}</Empty>}
       {page==='Marketplace'&&loaded&&data.more&&<p className="moreNote">FarmLink loads the newest 500 open listings. Older ones are not shown, and search and filters only look through these 500.</p>}
-      <footer><span>FarmLink · Nigeria</span>{data.demo&&<small>Sample listings use illustrative prices and photos.</small>}<button onClick={()=>show({type:'help',title:'How FarmLink works'})} className="textButton">How it works</button></footer>
+      <footer><span>FarmLink · Nigeria</span>{localMode&&<small>Offline mode: accounts and listings stay on this device.</small>}{data.demo&&<small>Sample listings use illustrative prices and photos.</small>}<button onClick={()=>show({type:'help',title:'How FarmLink works'})} className="textButton">How it works</button></footer>
     </main>
     {modal&&<Modal key={modal.type+(modal.id??'')} title={title} close={()=>modal.back?show(modal.back):dismiss()}>
       {modal.type==='filter'&&<MoreFilters filter={filter} apply={f=>{setFilter(f);show()}}/>}
