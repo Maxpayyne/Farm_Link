@@ -6,6 +6,41 @@ A Nigerian crop marketplace where producers can check demand, agree on transport
 
 Use Node.js 22.16 or later. From this directory run `npm install` and `npm run dev`, then open the address printed in the terminal, normally http://localhost:5182. For a production build run `npm run build` followed by `npm start`. Both modes include the API. Vite preview alone does not serve the API.
 
+## Android APK
+
+The Capacitor project in `android/` wraps the same production web build as the website; there is no separate Android UI to maintain. It supports Android 7.0 (API 24) and newer.
+
+With no server URL, the APK runs in **offline local mode**: the bundled sample market is stored in the WebView's `localStorage`, and accounts, listings, offers, counters, ratings and reports stay on that device. Nothing is sent to a server and nothing syncs between phones. Clearing the app's storage or uninstalling the APK removes that local data.
+
+To use a deployed FarmLink site and its shared SQLite API instead, set the HTTPS origin when syncing or building:
+
+```sh
+FARMLINK_SERVER_URL=https://your-farmlink-host npm run android:apk
+```
+
+In PowerShell set `$env:FARMLINK_SERVER_URL = 'https://your-farmlink-host'` before running the same command. The sync step injects that origin into the generated Android Capacitor config; the committed config does not hard-code a deployment. Without it, `scripts/android-config.js` removes any server URL and logs that on-device local mode is active.
+
+Install a **full JDK 21** and Android SDK Platform 36 (Android Studio is the simplest way to manage these). Set `JAVA_HOME` and `ANDROID_HOME` if they are not already configured. Then run:
+
+```sh
+npm ci
+npm run android:apk
+```
+
+The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`. Copy it to a phone and allow installation from that source, or build and install it on a USB-connected device with USB debugging and `adb` on PATH:
+
+```sh
+npm run android:install
+```
+
+`adb install -r` replaces the app while retaining its data when the signature is unchanged.
+
+- `npm run android:sync` rebuilds `dist/` and copies it into the Android project without compiling an APK.
+- `npm run android:open` syncs and opens the project in Android Studio.
+- `npm run android:assets` regenerates launcher and splash resources after editing `assets/logo.svg` or `assets/logo-dark.svg`.
+
+This milestone produces a debug-signed APK for testing, not a public release. `com.farmlink.app` in `capacitor.config.json` is a placeholder application ID; change it to an identifier you control before signing a release, then keep it stable. Gradle reads this value for both the namespace and application ID, and reads the release name from `package.json`. Verify the application ID in the final APK before distribution. Planned follow-ups are recorded in [Android connectivity and offline behaviour](future/api-database.md) and [tagged GitHub Actions releases](future/android-tag-releases.md).
+
 The app stores data in `data/farmlink.sqlite`. For a separate database set `DB_PATH` to a file in an existing directory. Set `PORT` to change the port and `HOST` to change the bind address. The default bind address is 127.0.0.1.
 
 ## Trying the marketplace
@@ -24,7 +59,7 @@ The app stores data in `data/farmlink.sqlite`. For a separate database set `DB_P
 
 ## Verification
 
-`npm test` runs 77 tests against in-memory or temporary databases: marketplace and offer rules, counter-offers, accounts and sessions, ratings and trust stats, reports, hiding and operator moderation, rate limits and sign-in locks, migrations from every earlier database version, sample seeding and top-up, maintenance, security headers, and the crop guides, measures and artwork. With Chrome installed, run `npm run build` and `node test/flows.mjs` to exercise registration, posting and acceptance across two browser sessions. The browser test also uses an isolated in-memory database.
+`npm test` runs 82 tests against in-memory or temporary databases plus the offline local API: marketplace and offer rules, counter-offers, accounts and sessions, ratings and trust stats, reports, hiding and operator moderation, rate limits and sign-in locks, migrations from every earlier database version, sample seeding and top-up, maintenance, security headers, and the crop guides, measures and artwork. With Chrome installed, run `npm run build` and `node test/flows.mjs` to exercise registration, posting and acceptance across two browser sessions. The browser test also uses an isolated in-memory database.
 
 ## Before inviting real users
 

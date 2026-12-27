@@ -8,3 +8,18 @@ FarmLink-source.zip
 preview/
 .claude/
 *:Zone.Identifier
+
+# Android local build outputs; keep the Capacitor project itself in source control.
+android/.gradle/
+android/**/build/
+android/local.properties
+android/app/src/main/assets/public/
+*.iml
+.idea/
+
+# Release signing material must stay local or in a secret manager.
+*.jks
+*.keystore
+*.p12
+signing.properties
+keystore.properties
